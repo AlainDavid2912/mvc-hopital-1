@@ -20,4 +20,15 @@ class MedicamentController extends Controller{
 
         header("Location: ?page=liste");
     }
+
+    public function deleteMedicament($id){
+    $medicament = new Medicament();
+    
+    // On appelle la fonction de suppression du modèle
+    $medicament->deleteMedicament($id);
+    
+    // IMPORTANT : Redirection après suppression pour rafraîchir la liste
+    header("Location: ?page=liste");
+    exit();
+}
 }

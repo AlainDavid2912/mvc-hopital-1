@@ -13,5 +13,12 @@ if($page == "insererMedoc"){
     $medicament->displayMedicament();
 } elseif($page == "insert"){
     $medicament->insertMedicament();
+}elseif($page == "delete") {
+    // Vérifier si un ID est bien présent dans l'URL
+    if (isset($_GET['id'])) {
+        $medicament->deleteMedicament($_GET['id']);
+    } else {
+        echo "Erreur : Aucun ID spécifié pour la suppression.";
+    }
 }
 

@@ -8,7 +8,7 @@ class Medicament extends Model {
     public function getAllMedicaments(){
         $requette = $this->db->prepare("SELECT * FROM tbl_medicament");
         $requette->execute([]);
-        return $resultat = $requette->fetchAll();
+        return $requette->fetchAll(PDO::FETCH_ASSOC);
     }
 
     public function createMedicament($design, $desc, $prix){
@@ -20,11 +20,18 @@ class Medicament extends Model {
         $requette->execute([$this->designation, $this->description, $this->prix]);
     }
 
+    public function deleteMedicament($code){
+    try {
+        $requette = $this->db->prepare("DELETE FROM tbl_medicament WHERE code_medicament = ?");
+        return $requette->execute([$code]);
+    } catch (PDOException $e) {
+        echo "Erreur lors de la suppression : " . $e->getMessage();
+        return false;
+    }
+}
+
     public function updateMedicament(){
         
     }
 
-    public function deleteMedicament(){
-        
-    }
 }
